@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IDE Project Cleaner</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #1e1e2e; color: #cdd6f4; padding: 20px; }
+    h1 { color: #89b4fa; text-align: center; }
+    .container { max-width: 600px; margin: 0 auto; text-align: center; }
+    button { background: #89b4fa; color: #11111b; border: none; padding: 10px 20px; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 16px; }
+    button:hover { background: #b4befe; }
+    #lista-proyectos { margin-top: 20px; text-align: left; background: #313244; padding: 15px; border-radius: 8px; max-height: 300px; overflow-y: auto; }
+    .proyecto-item { padding: 8px; border-bottom: 1px solid #45475a; display: flex; justify-content: space-between; }
+    .fantasma { color: #f38ba8; font-weight: bold; } /* Rojo si no existe la carpeta */
+    .activo { color: #a6e3a1; } /* Verde si existe */
+  </style>
+</head>
+
+<body>
+<div class="container" style="padding: 15px;">
+  <h1>Limpiador de Historial IDE</h1>
+  <p>Escanea y encuentra proyectos huérfanos o antiguos en tu PC.</p>
+
+  <div style="margin-bottom: 15px;">
+    <button id="btn-escanear" style="padding: 10px 20px; font-weight: bold; cursor: pointer;">Escanear Proyectos / IDEs</button>
+  </div>
+
+  <div id="lista-proyectos" style="min-height: 150px; border: 1px solid #313244; border-radius: 6px; padding: 10px; margin-bottom: 15px;"></div>
+
+  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+    <button id="btn-seleccionar-todo" style="background: #89b4fa; color: #1e1e2e; padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Seleccionar Todo</button>
+    <button id="btn-borrar-seleccionados" style="background: #f38ba8; color: white; padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Borrar Selección</button>
+    <button id="btn-cancelar" style="background: #585b70; color: white; padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer;">Me arrepentí 😅</button>
+  </div>
+</div>
+<div id="lista-proyectos"></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
