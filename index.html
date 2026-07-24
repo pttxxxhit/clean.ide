@@ -7,34 +7,55 @@
   <style>
     body { font-family: 'Segoe UI', sans-serif; background: #1e1e2e; color: #cdd6f4; padding: 20px; }
     h1 { color: #89b4fa; text-align: center; }
-    .container { max-width: 600px; margin: 0 auto; text-align: center; }
+    .container { max-width: 650px; margin: 0 auto; }
     button { background: #89b4fa; color: #11111b; border: none; padding: 10px 20px; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 16px; }
     button:hover { background: #b4befe; }
-    #lista-proyectos { margin-top: 20px; text-align: left; background: #313244; padding: 15px; border-radius: 8px; max-height: 300px; overflow-y: auto; }
-    .proyecto-item { padding: 8px; border-bottom: 1px solid #45475a; display: flex; justify-content: space-between; }
-    .fantasma { color: #f38ba8; font-weight: bold; } /* Rojo si no existe la carpeta */
-    .activo { color: #a6e3a1; } /* Verde si existe */
+
+    /* Cuadro de resultados con la imagen de fondo en src/assets/ y capa semitransparente para legibilidad */
+    #lista-proyectos {
+      margin-top: 15px;
+      text-align: left;
+      background-color: #1e1e2e;
+      background-image: url('/fondo.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-blend-mode: overlay;
+      padding: 15px;
+      border-radius: 8px;
+      min-height: 200px;
+      max-height: 400px;
+      overflow-y: auto;
+      border: 1px solid #313244;
+    }
+    .proyecto-item { padding: 8px; border-bottom: 1px solid #45475a; display: flex; justify-content: space-between; align-items: center; background: rgba(30, 30, 46, 0.9); margin-bottom: 5px; border-radius: 4px; }
   </style>
 </head>
 
 <body>
-<div class="container" style="padding: 15px;">
+<div class="container">
   <h1>Limpiador de Historial IDE</h1>
-  <p>Escanea y encuentra proyectos huérfanos o antiguos en tu PC.</p>
+  <p style="text-align: center;">Escanea y encuentra proyectos huérfanos o antiguos en tu PC.</p>
 
-  <div style="margin-bottom: 15px;">
-    <button id="btn-escanear" style="padding: 10px 20px; font-weight: bold; cursor: pointer;">Escanear Proyectos / IDEs</button>
+  <div style="text-align: center; margin-bottom: 15px;">
+    <button id="btn-escanear">Escanear Proyectos / IDEs</button>
   </div>
 
-  <div id="lista-proyectos" style="min-height: 150px; border: 1px solid #313244; border-radius: 6px; padding: 10px; margin-bottom: 15px;"></div>
+  <div id="lista-proyectos">
+    <p style="color: #a6adc8; text-align: center; padding: 20px;">Haz clic en escanear para comenzar...</p>
+  </div>
 
-  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-    <button id="btn-seleccionar-todo" style="background: #89b4fa; color: #1e1e2e; padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Seleccionar Todo</button>
-    <button id="btn-borrar-seleccionados" style="background: #f38ba8; color: white; padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Borrar Selección</button>
-    <button id="btn-cancelar" style="background: #585b70; color: white; padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer;">Me arrepentí 😅</button>
+  <div style="border-top: 1px solid #45475a; margin: 20px 0; padding-top: 10px; text-align: center;">
+    <a href="https://www.pttech.cl" target="_blank" style="color: #89b4fa; font-size: 12px; text-decoration: none; font-weight: bold;">www.pttech.cl</a>
+  </div>
+
+  <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+    <button id="btn-seleccionar-todo" style="background: #89b4fa; color: #1e1e2e;">Seleccionar Todo</button>
+    <button id="btn-borrar-seleccionados" style="background: #f38ba8; color: white;">Borrar Selección</button>
+    <button id="btn-cancelar" style="background: #585b70; color: white;">Me arrepentí 😅</button>
   </div>
 </div>
-<div id="lista-proyectos"></div>
+
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
